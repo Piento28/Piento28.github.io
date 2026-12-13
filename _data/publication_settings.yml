@@ -1,0 +1,32 @@
+# 每篇论文的键与 papers.bib 中的引用键一致。未配置的条目沿用主题默认样式。
+# 复制下面一段即可添加新配置。作者姓名从 BibTeX 读取，无须在此重复填写。
+li20260415ai:
+  language: zh # 中文用 zh，英文用 en
+  bibtex_show: true # 显示可展开的 BibTeX
+  # title: "仅在网页上显示的标题"
+  # separator: "、" # 中文默认用全角逗号
+  # pdf: "lu2026ai.pdf" # 对应 assets/pdf/ 下的文件
+  # preview: "lu2026ai.png" # 对应 assets/img/publication_preview/ 下的图片
+  # html: "https://example.org/article"
+  # note: "在期刊信息下方显示的补充说明"
+  # 作者设置按署名序号匹配，从 1 开始。调整署名顺序后需重新核对。
+  # 以下仅为语法示例，确认贡献后再启用。
+  authors:
+  #   "1":
+  #     mark: "*"
+  #     url: "https://example.org/"
+    "2":
+      highlight: true
+      mark: "†"
+  annotation: "† 通讯作者"
+
+li20261019ai:
+  language: zh
+  bibtex_show: true
+
+  authors:
+    "2":
+      highlight: true
+      # mark: "†"
+
+  # annotation: "† 通讯作者"

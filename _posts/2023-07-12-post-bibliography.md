@@ -7,16 +7,25 @@ tags: formatting bib
 categories: sample-posts
 giscus_comments: true
 related_posts: false
-related_publications: true
+related_publications: false
 ---
 
-This post shows how to add bibliography to simple blog posts. We support every citation style that [jekyll-scholar](https://github.com/inukshuk/jekyll-scholar) does. That means simple citation like {% cite einstein1950meaning %}, multiple citations like {% cite einstein1950meaning einstein1905movement %}, long references like {% reference einstein1905movement %} or also quotes:
+To cite a publication in a blog post, use its BibTeX key from `_bibliography/papers.bib`. Replace `paper_key` and `another_key` in these [jekyll-scholar](https://github.com/inukshuk/jekyll-scholar) examples with keys from your bibliography.
 
-{% quote einstein1905electrodynamics %}
-Lorem ipsum dolor sit amet, consectetur adipisicing elit,
-sed do eiusmod tempor.
+{% raw %}
 
-Lorem ipsum dolor sit amet, consectetur adipisicing.
+```liquid
+{% cite paper_key %}
+{% cite paper_key another_key %}
+{% reference paper_key %}
+
+{% quote paper_key %}
+Insert the quoted passage here.
 {% endquote %}
+```
+
+{% endraw %}
+
+Set `related_publications: true` in the post's front matter to list the cited publications at the end of the post.
 
 If you would like something more academic, check the [distill style post]({% post_url 2018-12-22-distill %}).

@@ -1,0 +1,37 @@
+{% assign separator = ', ' %}
+{% if display.language == 'zh' %}
+  {% assign separator = '，' %}
+{% endif %}
+<div class="title">{{ display.title | default: entry.title | escape }}</div>
+<div class="author">
+  {%- for author in entry.author_array -%}
+    {%- assign position = forloop.index | append: '' -%}
+    {%- assign person = display.authors[position] -%}
+    {%- unless forloop.first -%}{{ display.separator | default: separator | escape }}{%- endunless -%}
+    {%- capture name -%}
+      {%- if display.language == 'zh' -%}
+        {{- author.last -}}{{- author.first -}}
+      {%- else -%}
+        {{- author.first }} {{ author.last -}}
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- if person.url -%}<a href="{{ person.url | escape }}">{%- endif -%}
+    {%- if person.highlight -%}<em>{%- endif -%}
+    {{- person.name | default: name | strip | escape -}}
+    {%- if person.highlight -%}</em>{%- endif -%}
+    {%- if person.url -%}</a>{%- endif -%}
+    {%- if person.mark -%}<sup>{{ person.mark | escape }}</sup>{%- endif -%}
+  {%- endfor -%}
+</div>
+{% if display.annotation %}
+  <div class="small">{{ display.annotation | escape }}</div>
+{% endif %}
+<div class="periodical">
+  <em>{{ entry.journal | escape }}</em>, {{ entry.year }}
+  {%- if entry.volume %}, {{ entry.volume }}{% endif -%}
+  {%- if entry.number %}({{ entry.number }}){% endif -%}
+  {%- if entry.pages %}: {{ entry.pages | replace: '--', '–' }}{% endif -%}
+</div>
+{% if display.note %}
+  <div class="periodical">{{ display.note | escape }}</div>
+{% endif %}
