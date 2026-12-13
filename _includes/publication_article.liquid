@@ -20,7 +20,9 @@
     {{- person.name | default: name | strip | escape -}}
     {%- if person.highlight -%}</em>{%- endif -%}
     {%- if person.url -%}</a>{%- endif -%}
-    {%- if person.mark -%}<sup>{{ person.mark | escape }}</sup>{%- endif -%}
+    {%- if person.mark -%}
+      <sup>{{ person.mark | escape }}</sup>
+    {%- endif -%}
   {%- endfor -%}
 </div>
 {% if display.annotation %}

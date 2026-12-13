@@ -12,9 +12,9 @@ li20260415ai:
   # 作者设置按署名序号匹配，从 1 开始。调整署名顺序后需重新核对。
   # 以下仅为语法示例，确认贡献后再启用。
   authors:
-  #   "1":
-  #     mark: "*"
-  #     url: "https://example.org/"
+    #   "1":
+    #     mark: "*"
+    #     url: "https://example.org/"
     "2":
       highlight: true
       mark: "†"

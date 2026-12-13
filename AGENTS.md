@@ -12,15 +12,15 @@
 
 ## 内容与渲染
 
-| 需求 | 维护入口与核对项 |
-| --- | --- |
-| 全站与导航 | `_config.yml` 管姓名、域名、集合、插件和功能开关。页面头部的 `permalink`、`nav`、`nav_order` 与 `_includes/header.liquid` 控制路由和导航。隐藏导航不等于取消发布。 |
-| 首页与联系 | `_pages/about.md` → `_layouts/about.liquid`。照片在 `assets/img/`，联系方式在 `_data/socials.yml`。首页可显示公告、近期文章和精选论文。`about_einstein.md` 已排除。 |
-| 论文 | 编辑 `_bibliography/papers.bib`，保持引用键唯一。jekyll-scholar 按年份倒序分组，`_pages/publications.md` 提供搜索，`_layouts/bib.liquid` 生成条目。`selected={true}` 用于首页。核对 `_config.yml` 的 scholar 姓名匹配、`_data/coauthors.yml`、`_data/venues.yml`、PDF 与预览图。 |
-| 教学 | `_pages/teaching.md` 设置日历和时区。`_teachings/*.md` 使用 course 布局，维护 year、term、instructor、course_id、schedule 等。`_includes/courses.liquid` 按年份倒序分组、组内按 term 排序。核对详情、课表和资料链接。 |
-| 简历 | `_pages/cv.md` 选用 RenderCV，`_layouts/cv.liquid` 读取 `_data/cv.yml` 中的 cv。下载链接由 cv_pdf 单独指定，核对它与生成文件是否一致。 |
-| 其他内容 | `_news/` 公告、`_posts/` 博客、`_projects/` 项目、`_books/` 书评、`_pages/profiles.md` 成员、`_data/repositories.yml` 仓库展示。 |
-| 样式与交互 | `_layouts/` 管页面结构，`_includes/` 管复用组件，`_sass/` 管样式，`_scripts/` 和 `assets/js/` 管脚本，`_plugins/` 扩展构建。不要直接编辑生成目录 `_site/` 或发布分支。 |
+| 需求       | 维护入口与核对项                                                                                                                                                                                                                                                                 |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 全站与导航 | `_config.yml` 管姓名、域名、集合、插件和功能开关。页面头部的 `permalink`、`nav`、`nav_order` 与 `_includes/header.liquid` 控制路由和导航。隐藏导航不等于取消发布。                                                                                                               |
+| 首页与联系 | `_pages/about.md` → `_layouts/about.liquid`。照片在 `assets/img/`，联系方式在 `_data/socials.yml`。首页可显示公告、近期文章和精选论文。`about_einstein.md` 已排除。                                                                                                              |
+| 论文       | 编辑 `_bibliography/papers.bib`，保持引用键唯一。jekyll-scholar 按年份倒序分组，`_pages/publications.md` 提供搜索，`_layouts/bib.liquid` 生成条目。`selected={true}` 用于首页。核对 `_config.yml` 的 scholar 姓名匹配、`_data/coauthors.yml`、`_data/venues.yml`、PDF 与预览图。 |
+| 教学       | `_pages/teaching.md` 设置日历和时区。`_teachings/*.md` 使用 course 布局，维护 year、term、instructor、course_id、schedule 等。`_includes/courses.liquid` 按年份倒序分组、组内按 term 排序。核对详情、课表和资料链接。                                                            |
+| 简历       | `_pages/cv.md` 选用 RenderCV，`_layouts/cv.liquid` 读取 `_data/cv.yml` 中的 cv。下载链接由 cv_pdf 单独指定，核对它与生成文件是否一致。                                                                                                                                           |
+| 其他内容   | `_news/` 公告、`_posts/` 博客、`_projects/` 项目、`_books/` 书评、`_pages/profiles.md` 成员、`_data/repositories.yml` 仓库展示。                                                                                                                                                 |
+| 样式与交互 | `_layouts/` 管页面结构，`_includes/` 管复用组件，`_sass/` 管样式，`_scripts/` 和 `assets/js/` 管脚本，`_plugins/` 扩展构建。不要直接编辑生成目录 `_site/` 或发布分支。                                                                                                           |
 
 按文件类型查阅 [.github/instructions/](.github/instructions/) 中的 Markdown、YAML、BibTeX、Liquid 和 JavaScript 说明。定制与排障参见 [CUSTOMIZE.md](CUSTOMIZE.md)、[INSTALL.md](INSTALL.md) 和 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)。
 
@@ -44,5 +44,5 @@ docker compose up
 
 - [引用更新](.github/workflows/update-citations.yml) 计划每周一、三、五 UTC 00:00（北京时间 08:00）或手动运行。Python 3.13 安装 requirements.txt，`bin/update_scholar_citations.py` 用 scholarly 读取 socials.yml 的 scholar_userid 对应的公开记录，重建 `_data/citations.yml`，有差异时自动提交推送。该脚本不会维护 papers.bib，不要用它试跑覆盖真实缓存。
 - 徽章依赖 BibTeX 的 google_scholar_id 和缓存。链接使用 site.data.socials.scholar_userid，精确查找使用 site.scholar_userid，另有论文 ID 子串回退。排错时核对完整的作者 ID 与论文 ID、缓存日期和页面显示。工作流对脚本限时 90 秒，失败后仍可继续，需查看步骤摘要和实际文件变化。
-- [部署](.github/workflows/deploy.yml) 在 main/master 匹配路径的推送、PR 或手动触发时构建。Ruby 3.3.5、Python 3.13、ImageMagick 和 nbconvert 支持生产构建，执行 `JEKYLL_ENV=production bundle exec jekyll build` 后由 PurgeCSS 清理样式。PR 只构建，其他事件将 `_site` 发布到 gh-pages。检查 Pages 来源、发布提交对应的源码、域名和实际页面。AGENTS.md 也匹配部署路径。
+- [部署](.github/workflows/deploy.yml) 在 main/master 匹配路径的推送、PR 或手动触发时构建。Ruby 3.3.x、Python 3.13、ImageMagick 和 nbconvert 支持生产构建，执行 `JEKYLL_ENV=production bundle exec jekyll build` 后由 PurgeCSS 清理样式。PR 只构建，其他事件将 `_site` 发布到 gh-pages。检查 Pages 来源、发布提交对应的源码、域名和实际页面。AGENTS.md 也匹配部署路径。
 - 引用工作流的 PAT 配置已注释。自动写回后不要假定已重新部署，分别核对 main、Actions 和 gh-pages。另有 [RenderCV](.github/workflows/render-cv.yml) 生成并回写简历产物，以及格式、链接、可访问性、CodeQL、Lighthouse、目录和 Docker 相关工作流。排障先看具体触发条件、权限与日志。
