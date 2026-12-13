@@ -1,7 +1,10 @@
 ---
 ---
 {% assign display = site.data.publication_settings[entry.key] %}
-{% assign pub_bibtex_show = display.bibtex_show | default: entry.bibtex_show, allow_false: true %}
+{% assign pub_bibtex_show = display.bibtex_show %}
+{% if pub_bibtex_show == null %}
+  {% assign pub_bibtex_show = entry.bibtex_show %}
+{% endif %}
 {% assign pub_pdf = display.pdf | default: entry.pdf %}
 {% assign pub_preview = display.preview | default: entry.preview %}
 {% assign pub_html = display.html | default: entry.html %}
